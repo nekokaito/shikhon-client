@@ -4,7 +4,6 @@ import { Suspense, useEffect, useState } from "react";
 import { useParams } from "next/navigation";
 import { isAxiosError } from "axios";
 import { ArrowLeft, BookOpen, Clock } from "lucide-react";
-import CheckoutForm from "@/components/courses/CheckoutForm";
 import api from "@/lib/axios";
 import { formatCourseDuration, formatCoursePrice } from "@/lib/courses";
 import useAuth from "@/hooks/useAuth";
@@ -20,10 +19,10 @@ import type { PublicLesson } from "@/types/lesson";
 function EnrollmentButton({ id }: { id: string }) {
   const { user, loading } = useAuth();
 
-  const [showCheckout, setShowCheckout] = useState(false);
   const [enrolled, setEnrolled] = useState<boolean | null>(null);
 
   const className = "h-11 w-full";
+  const checkoutPath = `/courses/${id}/checkout`;
 
   useEffect(() => {
     if (user?.role !== "student") return;
@@ -51,7 +50,7 @@ function EnrollmentButton({ id }: { id: string }) {
   }
 
   if (!user) {
-    const next = encodeURIComponent(`/courses/${id}`);
+    const next = encodeURIComponent(checkoutPath);
 
     return (
       <ButtonLink href={`/login?next=${next}`} className={className}>
@@ -78,14 +77,10 @@ function EnrollmentButton({ id }: { id: string }) {
     );
   }
 
-  if (showCheckout) {
-    return <CheckoutForm courseId={id} />;
-  }
-
   return (
-    <Button className={className} onClick={() => setShowCheckout(true)}>
+    <ButtonLink href={checkoutPath} className={className}>
       Enroll Now
-    </Button>
+    </ButtonLink>
   );
 }
 
