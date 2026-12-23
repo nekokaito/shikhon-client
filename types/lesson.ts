@@ -16,3 +16,7 @@ export interface Lesson extends Omit<LessonFormData, "description"> {
 export interface PublicLesson extends Omit<Lesson, "course_id" | "video_url"> {
   video_url: string | null;
 }
+
+export interface EnrolledLesson extends Lesson {
+  is_completed: boolean;
+}
