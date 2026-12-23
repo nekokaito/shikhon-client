@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 import axios from "axios";
 import useAuth from "@/hooks/useAuth";
+import { getRedirectPath } from "@/lib/auth";
 
 export default function GoogleLoginButton() {
   const { googleLogin } = useAuth();
@@ -12,6 +13,8 @@ export default function GoogleLoginButton() {
 
   return (
     <GoogleLogin
+      shape="pill"
+      text="continue_with"
       onSuccess={async (response) => {
         if (!response.credential) {
           toast.error("Google credential is missing");
@@ -22,7 +25,7 @@ export default function GoogleLoginButton() {
           const user = await googleLogin(response.credential);
 
           toast.success("Login successful");
-          router.replace(`/dashboard/${user.role}`);
+          router.replace(getRedirectPath(user.role));
         } catch (error) {
           const message = axios.isAxiosError(error)
             ? error.response?.data?.message
