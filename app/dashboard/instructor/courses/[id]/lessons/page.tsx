@@ -18,7 +18,7 @@ export default function InstructorLessonsPage() {
   const [error, setError] = useState(false);
   const [showForm, setShowForm] = useState(false);
   const [editing, setEditing] = useState<Lesson | undefined>();
-  const [deleting, setDeleting] = useState<number | null>(null);
+  const [deleting, setDeleting] = useState<Lesson["id"] | null>(null);
   const [refresh, setRefresh] = useState(0);
 
   useEffect(() => {
@@ -70,7 +70,7 @@ export default function InstructorLessonsPage() {
     setRefresh((value) => value + 1);
   }
 
-  async function deleteLesson(lessonId: number) {
+  async function deleteLesson(lessonId: Lesson["id"]) {
     if (!window.confirm("Permanently delete this lesson?")) {
       return;
     }

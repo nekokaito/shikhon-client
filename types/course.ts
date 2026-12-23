@@ -9,8 +9,8 @@ export interface Category {
 }
 
 export interface Course {
-  id: number;
-  instructor_id: number;
+  id: string;
+  instructor_id: string;
   category_id: Category["id"];
   title: string;
   slug: string;
@@ -20,6 +20,11 @@ export interface Course {
   level: CourseLevel;
   status: CourseStatus;
   created_at: string;
+}
+
+export interface AdminCourse extends Course {
+  instructor_name: string;
+  category_name: string;
 }
 
 export interface CourseFormData {

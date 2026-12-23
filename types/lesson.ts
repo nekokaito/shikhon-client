@@ -7,7 +7,8 @@ export interface LessonFormData {
   is_preview: boolean;
 }
 
-export interface Lesson extends LessonFormData {
-  id: number;
-  course_id: number;
+export interface Lesson extends Omit<LessonFormData, "description"> {
+  id: string;
+  course_id: string;
+  description: string | null;
 }

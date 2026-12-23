@@ -13,7 +13,7 @@ export default function InstructorCoursesPage() {
   const [courses, setCourses] = useState<Course[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
-  const [archiving, setArchiving] = useState<number | null>(null);
+  const [archiving, setArchiving] = useState<Course["id"] | null>(null);
 
   async function loadCourses() {
     setLoading(true);
@@ -57,7 +57,7 @@ export default function InstructorCoursesPage() {
     };
   }, []);
 
-  async function archiveCourse(id: number) {
+  async function archiveCourse(id: Course["id"]) {
     if (!confirm("Are you sure you want to archive this course?")) {
       return;
     }
