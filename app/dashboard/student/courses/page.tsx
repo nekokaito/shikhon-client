@@ -98,10 +98,10 @@ export default function MyCoursesPage() {
                 <div className="flex-1" />
 
                 <ButtonLink
-                  href={`/courses/${course.id}`}
+                  href={`/dashboard/student/courses/${course.id}`}
                   className="h-10 w-full"
                 >
-                  View Course
+                  Continue Learning
                   <ArrowRight />
                 </ButtonLink>
               </div>
