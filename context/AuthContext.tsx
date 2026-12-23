@@ -4,6 +4,7 @@ import { createContext, useEffect, useState, type ReactNode } from "react";
 
 import axios from "axios";
 import api from "@/lib/axios";
+import { getProfile } from "@/lib/profile";
 
 import type {
   User,
@@ -29,15 +30,15 @@ export default function AuthProvider({ children }: { children: ReactNode }) {
 
         if (!token) return;
 
-        const res = await api.get<User>("/auth/me");
-
-        setUser(res.data);
+        setUser(await getProfile());
       } catch (error) {
         if (
           axios.isAxiosError(error) &&
           [401, 403].includes(error.response?.status ?? 0)
         ) {
           localStorage.removeItem("token");
+        } else {
+          console.error("Could not restore the user profile.");
         }
       } finally {
         setLoading(false);

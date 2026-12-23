@@ -1,6 +1,7 @@
-import Image from "next/image";
 import { ArrowUpRight, Sparkles } from "lucide-react";
-import { FaReact } from "react-icons/fa";
+import { FaPython, FaReact } from "react-icons/fa";
+import { RiOpenaiFill } from "react-icons/ri";
+import { SiTypescript } from "react-icons/si";
 import { ButtonLink } from "@/components/ui/button";
 
 export default function Hero() {
@@ -44,22 +45,34 @@ export default function Hero() {
 
       <ul
         aria-label="Featured skills"
-        className="mt-9 flex justify-center gap-5 lg:mt-0"
+        className="mx-auto mt-9 grid w-fit grid-cols-2 gap-3 min-[380px]:gap-5 lg:mt-0"
       >
-        <li className="grid size-24 -rotate-8 place-content-center justify-items-center gap-1 rounded-3xl bg-secondary font-bold text-violet-950 sm:size-28 lg:absolute lg:top-24 lg:left-8 xl:left-14">
+        <li className="grid size-20 -rotate-8 place-content-center justify-items-center gap-1 rounded-3xl bg-secondary font-bold text-violet-950 min-[380px]:size-24 sm:size-28 lg:absolute lg:top-24 lg:left-8 xl:left-14">
           <FaReact
             role="img"
             aria-label="React"
-            className="size-16 animate-spin text-violet-800 [animation-duration:5s]"
+            className="size-14 animate-spin text-violet-800 [animation-duration:5s] min-[380px]:size-16"
           />
         </li>
-        <li className="grid size-24 rotate-8 place-items-center rounded-3xl bg-accent sm:size-28 lg:absolute lg:top-52 lg:right-8 xl:top-60 xl:right-14">
-          <Image
-            src="/next.svg"
-            alt="Next.js"
-            width={78}
-            height={16}
-            className="h-auto w-17 sm:w-19"
+        <li className="grid size-20 rotate-8 place-items-center rounded-3xl bg-accent motion-safe:animate-hero-float min-[380px]:size-24 sm:size-28 lg:absolute lg:top-52 lg:right-8 xl:top-60 xl:right-14">
+          <FaPython
+            role="img"
+            aria-label="Python"
+            className="size-14 text-amber-950 min-[380px]:size-16"
+          />
+        </li>
+        <li className="mt-2 grid size-20 rotate-6 place-items-center rounded-3xl bg-emerald-100 [--hero-float-delay:-1.5s] motion-safe:animate-hero-float min-[380px]:size-24 sm:size-28 lg:absolute lg:top-60 lg:left-8 xl:left-14">
+          <RiOpenaiFill
+            role="img"
+            aria-label="ChatGPT"
+            className="size-14 text-emerald-800 min-[380px]:size-16"
+          />
+        </li>
+        <li className="grid size-20 -rotate-6 place-items-center rounded-3xl bg-sky-100 [--hero-float-delay:-3s] motion-safe:animate-hero-float min-[380px]:size-24 sm:size-28 lg:absolute lg:top-16 lg:right-12 xl:top-20 xl:right-20">
+          <SiTypescript
+            role="img"
+            aria-label="TypeScript"
+            className="size-14 text-sky-700 min-[380px]:size-16"
           />
         </li>
       </ul>

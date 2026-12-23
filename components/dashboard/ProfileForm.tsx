@@ -5,6 +5,7 @@ import { UserRound, Camera } from "lucide-react";
 import { toast } from "sonner";
 
 import api from "@/lib/axios";
+import { updateProfile } from "@/lib/profile";
 import useAuth from "@/hooks/useAuth";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -64,7 +65,7 @@ export default function ProfileForm({ user }: { user: User }) {
     setSaving(true);
 
     try {
-      const { data } = await api.put<User>("/auth/me", {
+      const data = await updateProfile({
         name: name.trim(),
         avatar_url: avatar || null,
       });
