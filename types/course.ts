@@ -52,3 +52,8 @@ export interface CourseFormData {
   level: CourseLevel;
   status: CourseStatus;
 }
+
+export interface EnrolledCourse extends Course {
+  instructor_name: string;
+  enrolled_at: string;
+}
