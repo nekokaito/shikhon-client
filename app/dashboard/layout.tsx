@@ -1,9 +1,14 @@
 import ProtectedRoute from "@/components/dashboard/ProtectedRoute";
+import DashboardShell from "@/components/dashboard/DashboardShell";
 
 export default function DashboardLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
-  return <ProtectedRoute>{children}</ProtectedRoute>;
+  return (
+    <ProtectedRoute>
+      <DashboardShell>{children}</DashboardShell>
+    </ProtectedRoute>
+  );
 }
