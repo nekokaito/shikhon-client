@@ -12,3 +12,7 @@ export interface Lesson extends Omit<LessonFormData, "description"> {
   course_id: string;
   description: string | null;
 }
+
+export interface PublicLesson extends Omit<Lesson, "course_id" | "video_url"> {
+  video_url: string | null;
+}

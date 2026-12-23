@@ -22,9 +22,24 @@ export interface Course {
   created_at: string;
 }
 
-export interface AdminCourse extends Course {
+export interface CatalogCourse extends Course {
   instructor_name: string;
+  instructor_avatar_url?: string | null;
   category_name: string;
+}
+
+export type AdminCourse = Omit<CatalogCourse, "instructor_avatar_url">;
+
+export interface CourseDetails extends CatalogCourse {
+  lesson_count?: number;
+  duration_seconds?: number;
+}
+
+export interface CourseCatalog {
+  courses: CatalogCourse[];
+  total: number;
+  page: number;
+  totalPages: number;
 }
 
 export interface CourseFormData {
