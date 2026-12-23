@@ -5,6 +5,7 @@ import { useParams } from "next/navigation";
 import { ArrowLeft, ListVideo } from "lucide-react";
 import { isAxiosError } from "axios";
 
+import LoadingSpinner from "@/components/dashboard/LoadingSpinner";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { ButtonLink } from "@/components/ui/button-link";
@@ -65,7 +66,7 @@ function CourseDetails({ id }: { id: string }) {
     );
   }
 
-  if (!course) return <p role="status">Loading course…</p>;
+  if (!course) return <LoadingSpinner />;
 
   const price = Number(course.price).toLocaleString("en-BD", {
     style: "currency",
@@ -165,7 +166,7 @@ export default function AdminCourseDetailsPage() {
         <ArrowLeft className="size-4" />
         Back to courses
       </ButtonLink>
-      <Suspense fallback={<p role="status">Loading course…</p>}>
+      <Suspense fallback={<LoadingSpinner />}>
         <SelectedCourse />
       </Suspense>
     </div>

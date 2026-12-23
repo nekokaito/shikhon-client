@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { Plus, Pencil, Archive, BookOpen, ListVideo } from "lucide-react";
 import { toast } from "sonner";
 
+import LoadingSpinner from "@/components/dashboard/LoadingSpinner";
 import api from "@/lib/axios";
 import { Button } from "@/components/ui/button";
 import { ButtonLink } from "@/components/ui/button-link";
@@ -165,7 +166,7 @@ export default function InstructorCoursesPage() {
       </div>
 
       {loading ? (
-        <p className="py-10 text-center text-slate-500">Loading courses...</p>
+        <LoadingSpinner />
       ) : error ? (
         <div className="space-y-3 py-10 text-center">
           <p className="text-red-500">Failed to load courses.</p>

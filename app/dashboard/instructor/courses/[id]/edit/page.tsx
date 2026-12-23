@@ -5,6 +5,7 @@ import { useParams } from "next/navigation";
 
 import api from "@/lib/axios";
 import CourseForm from "@/components/dashboard/CourseForm";
+import LoadingSpinner from "@/components/dashboard/LoadingSpinner";
 import { ButtonLink } from "@/components/ui/button-link";
 import type { Course } from "@/types/course";
 
@@ -33,7 +34,7 @@ export default function EditCoursePage() {
   }, [id]);
 
   if (loadedId !== id) {
-    return <p>Loading course...</p>;
+    return <LoadingSpinner />;
   }
 
   if (error || !course) {

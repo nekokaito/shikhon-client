@@ -10,6 +10,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
 import { ButtonLink } from "@/components/ui/button-link";
+import LoadingSpinner from "./LoadingSpinner";
 
 import type {
   Category,
@@ -226,23 +227,24 @@ export default function CourseForm({ course }: { course?: Course }) {
           <div className="space-y-2">
             <Label htmlFor="category">Category</Label>
 
-            <select
-              id="category"
-              className={selectClass}
-              value={form.category_id}
-              onChange={(e) => updateField("category_id", e.target.value)}
-              required
-            >
-              <option value="">
-                {loading ? "Loading..." : "Select category"}
-              </option>
-
-              {categories.map((category) => (
-                <option key={category.id} value={category.id}>
-                  {category.name}
-                </option>
-              ))}
-            </select>
+            {loading ? (
+              <LoadingSpinner heightClass="h-10" />
+            ) : (
+              <select
+                id="category"
+                className={selectClass}
+                value={form.category_id}
+                onChange={(e) => updateField("category_id", e.target.value)}
+                required
+              >
+                <option value="">Select category</option>
+                {categories.map((category) => (
+                  <option key={category.id} value={category.id}>
+                    {category.name}
+                  </option>
+                ))}
+              </select>
+            )}
 
             {categoryError && (
               <p className="text-xs text-red-500">

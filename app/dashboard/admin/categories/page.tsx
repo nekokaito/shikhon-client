@@ -10,6 +10,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardFooter, CardHeader } from "@/components/ui/card";
 import CategoryForm from "@/components/dashboard/CategoryForm";
 import DashboardSearch from "@/components/dashboard/DashboardSearch";
+import LoadingSpinner from "@/components/dashboard/LoadingSpinner";
 
 import type { Category, CategoryFormData } from "@/types/category";
 
@@ -170,11 +171,7 @@ export default function AdminCategoriesPage() {
   }
 
   if (loading) {
-    return (
-      <p className="py-10 text-center text-muted-foreground">
-        Loading categories...
-      </p>
-    );
+    return <LoadingSpinner />;
   }
 
   if (error) {

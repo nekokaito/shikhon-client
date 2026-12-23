@@ -9,6 +9,7 @@ import api from "@/lib/axios";
 import { Button } from "@/components/ui/button";
 import { ButtonLink } from "@/components/ui/button-link";
 import LessonForm from "@/components/dashboard/LessonForm";
+import LoadingSpinner from "@/components/dashboard/LoadingSpinner";
 import type { Lesson } from "@/types/lesson";
 
 export default function InstructorLessonsPage() {
@@ -127,9 +128,7 @@ export default function InstructorLessonsPage() {
       </div>
 
       {loading ? (
-        <p className="py-12 text-center text-muted-foreground">
-          Loading lessons...
-        </p>
+        <LoadingSpinner />
       ) : error ? (
         <div className="space-y-3 py-12 text-center">
           <p>Failed to load lessons.</p>

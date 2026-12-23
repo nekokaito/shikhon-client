@@ -7,6 +7,7 @@ import { toast } from "sonner";
 
 import AdminCourseTable from "@/components/dashboard/AdminCourseTable";
 import DashboardSearch from "@/components/dashboard/DashboardSearch";
+import LoadingSpinner from "@/components/dashboard/LoadingSpinner";
 import { Button } from "@/components/ui/button";
 import api from "@/lib/axios";
 import type { AdminCourse, CourseStatus } from "@/types/course";
@@ -121,9 +122,7 @@ export default function AdminCoursesPage() {
       <h1 className="text-2xl font-semibold">Courses</h1>
 
       {loading ? (
-        <p role="status" className="py-10 text-center text-muted-foreground">
-          Loading courses…
-        </p>
+        <LoadingSpinner />
       ) : error ? (
         <div className="space-y-3 py-10 text-center">
           <p role="alert" className="text-muted-foreground">

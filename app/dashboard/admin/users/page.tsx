@@ -9,6 +9,7 @@ import api from "@/lib/axios";
 import useAuth from "@/hooks/useAuth";
 import UserTable from "@/components/dashboard/UserTable";
 import DashboardSearch from "@/components/dashboard/DashboardSearch";
+import LoadingSpinner from "@/components/dashboard/LoadingSpinner";
 import { Button } from "@/components/ui/button";
 import type { ManagedUser, Role } from "@/types/auth";
 
@@ -139,11 +140,7 @@ export default function AdminUsersPage() {
   if (!user) return null;
 
   if (loading) {
-    return (
-      <p className="py-10 text-center text-muted-foreground">
-        Loading users...
-      </p>
-    );
+    return <LoadingSpinner />;
   }
 
   if (error) {

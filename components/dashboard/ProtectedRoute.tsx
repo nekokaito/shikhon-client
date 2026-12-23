@@ -2,8 +2,8 @@
 
 import { Suspense, useEffect, type ReactNode } from "react";
 import { useRouter, usePathname } from "next/navigation";
-import { Loader2 } from "lucide-react";
 
+import LoadingSpinner from "./LoadingSpinner";
 import useAuth from "@/hooks/useAuth";
 import type { Role } from "@/types/auth";
 
@@ -11,14 +11,6 @@ type Props = {
   children: ReactNode;
   role?: Role;
 };
-
-function LoadingSpinner() {
-  return (
-    <div className="grid min-h-screen place-items-center">
-      <Loader2 className="size-8 animate-spin text-primary" />
-    </div>
-  );
-}
 
 function ProtectedRouteContent({ children, role }: Props) {
   const { user, loading } = useAuth();
@@ -40,7 +32,7 @@ function ProtectedRouteContent({ children, role }: Props) {
   }, [user, loading, role, router, pathname]);
 
   if (loading || !user || (role && user.role !== role)) {
-    return <LoadingSpinner />;
+    return <LoadingSpinner heightClass="min-h-screen" />;
   }
 
   return children;
@@ -48,7 +40,7 @@ function ProtectedRouteContent({ children, role }: Props) {
 
 export default function ProtectedRoute(props: Props) {
   return (
-    <Suspense fallback={<LoadingSpinner />}>
+    <Suspense fallback={<LoadingSpinner heightClass="min-h-screen" />}>
       <ProtectedRouteContent {...props} />
     </Suspense>
   );
