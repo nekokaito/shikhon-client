@@ -1,11 +1,14 @@
 export type Role = "student" | "instructor" | "admin";
 
 export interface User {
-  id: number;
+  id: string;
   name: string;
   email: string;
   avatar_url?: string | null;
   role: Role;
+}
+
+export interface ManagedUser extends User {
   is_blocked: boolean;
 }
 

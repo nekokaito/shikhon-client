@@ -143,26 +143,26 @@ export default function InstructorLessonsPage() {
       ) : (
         <>
           <div className="grid grid-cols-3 gap-4">
-            <div className="rounded-xl border bg-card p-4">
+            <div className="rounded-xl border bg-white p-4">
               <p className="text-sm text-muted-foreground">Total lessons</p>
               <p className="mt-2 text-2xl font-semibold">{lessons.length}</p>
             </div>
 
-            <div className="rounded-xl border bg-card p-4">
+            <div className="rounded-xl border bg-white p-4">
               <p className="text-sm text-muted-foreground">Duration</p>
               <p className="mt-2 text-2xl font-semibold">
                 {Math.floor(totalDuration / 60)}m
               </p>
             </div>
 
-            <div className="rounded-xl border bg-card p-4">
+            <div className="rounded-xl border bg-white p-4">
               <p className="text-sm text-muted-foreground">Free previews</p>
               <p className="mt-2 text-2xl font-semibold">{previewCount}</p>
             </div>
           </div>
 
           {showForm && (
-            <div className="space-y-5 rounded-xl border bg-card p-5">
+            <div className="space-y-5 rounded-xl border bg-white p-5">
               <h2 className="text-lg font-semibold">
                 {editing ? "Edit lesson" : "Add new lesson"}
               </h2>
@@ -178,7 +178,7 @@ export default function InstructorLessonsPage() {
             </div>
           )}
 
-          <div className="overflow-hidden rounded-xl border bg-card">
+          <div className="overflow-hidden rounded-xl border bg-white">
             <h2 className="border-b p-4 font-semibold">Course curriculum</h2>
 
             {lessons.length === 0 ? (
@@ -193,9 +193,9 @@ export default function InstructorLessonsPage() {
               <div className="divide-y">
                 {lessons.map((lesson) => (
                   <div key={lesson.id} className="flex items-center gap-4 p-4">
-                    <div className="rounded-lg bg-muted p-3">
-                      <PlayCircle className="size-5 text-muted-foreground" />
-                    </div>
+                    <span className="rounded-full bg-primary p-3 text-white">
+                      <PlayCircle className="size-5" />
+                    </span>
 
                     <div className="min-w-0 flex-1">
                       <h3 className="truncate font-medium">
