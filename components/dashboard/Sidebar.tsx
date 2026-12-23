@@ -64,7 +64,10 @@ export default function Sidebar({ open, onClose }: Props) {
         </div>
 
         {/* Navigation */}
-        <nav aria-label="Dashboard navigation" className="flex-1 space-y-1 overflow-y-auto px-3 pt-3">
+        <nav
+          aria-label="Dashboard navigation"
+          className="flex-1 space-y-1 overflow-y-auto px-3 pt-3"
+        >
           {links.map((link) => {
             const active = pathname === link.href;
 

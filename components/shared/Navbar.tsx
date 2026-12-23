@@ -29,7 +29,10 @@ export default function Navbar() {
           href="/"
           className="inline-flex w-fit items-center gap-2 text-2xl font-bold tracking-tight"
         >
-          <GraduationCap aria-hidden="true" className="size-[30px] text-primary" />
+          <GraduationCap
+            aria-hidden="true"
+            className="size-[30px] text-primary"
+          />
           shikhon.
         </Link>
 
@@ -43,7 +46,9 @@ export default function Navbar() {
           {open ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
         </button>
 
-        <div className={`${open ? "flex" : "hidden"} col-span-2 flex-wrap items-center gap-2 pb-4 md:col-span-1 md:flex md:pb-0`}>
+        <div
+          className={`${open ? "flex" : "hidden"} col-span-2 flex-wrap items-center gap-2 pb-4 md:col-span-1 md:flex md:pb-0`}
+        >
           {links.map((link) => (
             <Link
               key={link.href}
@@ -57,7 +62,9 @@ export default function Navbar() {
           ))}
         </div>
 
-        <div className={`${open ? "flex" : "hidden"} col-span-2 items-center gap-3 pb-5 md:col-span-1 md:flex md:justify-self-end md:pb-0`}>
+        <div
+          className={`${open ? "flex" : "hidden"} col-span-2 items-center gap-3 pb-5 md:col-span-1 md:flex md:justify-self-end md:pb-0`}
+        >
           {loading ? (
             <span className="text-sm text-slate-500">Loading...</span>
           ) : user ? (

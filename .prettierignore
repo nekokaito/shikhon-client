@@ -1,0 +1,11 @@
+/AGENTS.md
+/.next/
+/.vercel/
+/build/
+/coverage/
+/out/
+/node_modules/
+/next-env.d.ts
+*.tsbuildinfo
+.env*
+bun.lock

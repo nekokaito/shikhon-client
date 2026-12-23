@@ -7,7 +7,11 @@ import { toast } from "sonner";
 
 import useAuth from "@/hooks/useAuth";
 import { getRedirectPath } from "@/lib/auth";
-import { AuthForm, AuthInput, AuthPasswordInput } from "@/components/auth/AuthForm";
+import {
+  AuthForm,
+  AuthInput,
+  AuthPasswordInput,
+} from "@/components/auth/AuthForm";
 import { Label } from "@/components/ui/label";
 
 export default function RegisterPage() {

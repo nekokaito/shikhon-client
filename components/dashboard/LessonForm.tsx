@@ -51,12 +51,18 @@ export default function LessonForm({
     const secondValue = Number(seconds);
     const durationSeconds = minuteValue * 60 + secondValue;
     if (
-      !minutes || !seconds ||
-      !Number.isInteger(minuteValue) || minuteValue < 0 ||
-      !Number.isInteger(secondValue) || secondValue < 0 || secondValue > 59 ||
+      !minutes ||
+      !seconds ||
+      !Number.isInteger(minuteValue) ||
+      minuteValue < 0 ||
+      !Number.isInteger(secondValue) ||
+      secondValue < 0 ||
+      secondValue > 59 ||
       durationSeconds > 2_147_483_647
     ) {
-      return toast.error("Enter a valid duration in minutes and seconds (0–59).");
+      return toast.error(
+        "Enter a valid duration in minutes and seconds (0–59).",
+      );
     }
 
     setSaving(true);

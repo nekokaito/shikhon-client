@@ -18,7 +18,6 @@ export const AuthContext = createContext<
   (AuthContextType & { updateUser: (updatedUser: User) => void }) | null
 >(null);
 
-
 export default function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
   const [loading, setLoading] = useState(true);

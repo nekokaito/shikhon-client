@@ -160,7 +160,12 @@ export default function ProfileForm({ user }: { user: User }) {
 
       <div className="space-y-2">
         <Label htmlFor="email">Email address</Label>
-        <Input id="email" value={user.email} className="h-11 bg-muted" disabled />
+        <Input
+          id="email"
+          value={user.email}
+          className="h-11 bg-muted"
+          disabled
+        />
       </div>
 
       <div className="flex flex-wrap justify-end gap-3 border-t border-violet-100 pt-4">

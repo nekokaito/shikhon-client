@@ -1,14 +1,15 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Plus, Pencil, Trash2, Search, FolderOpen } from "lucide-react";
+import { Plus, Pencil, Trash2, FolderOpen } from "lucide-react";
 import { isAxiosError } from "axios";
 import { toast } from "sonner";
 
 import api from "@/lib/axios";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
+import { Card, CardFooter, CardHeader } from "@/components/ui/card";
 import CategoryForm from "@/components/dashboard/CategoryForm";
+import DashboardSearch from "@/components/dashboard/DashboardSearch";
 
 import type { Category, CategoryFormData } from "@/types/category";
 
@@ -143,6 +144,31 @@ export default function AdminCategoriesPage() {
 
   const busy = saving || deleting !== null;
 
+  function categoryActions(category: Category) {
+    return (
+      <>
+        <Button
+          size="sm"
+          variant="outline"
+          disabled={busy}
+          onClick={() => openEditForm(category)}
+        >
+          <Pencil className="size-4" />
+          Edit
+        </Button>
+        <Button
+          size="sm"
+          variant="destructive"
+          disabled={busy}
+          onClick={() => deleteCategory(category)}
+        >
+          <Trash2 className="size-4" />
+          {deleting === category.id ? "Deleting..." : "Delete"}
+        </Button>
+      </>
+    );
+  }
+
   if (loading) {
     return (
       <p className="py-10 text-center text-muted-foreground">
@@ -207,78 +233,77 @@ export default function AdminCategoriesPage() {
       )}
 
       {/* Search */}
-      <div className="relative max-w-sm">
-        <Search className="absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
-
-        <Input
+      <div className="max-w-md py-1">
+        <DashboardSearch
           aria-label="Search categories"
           placeholder="Search categories..."
           value={search}
           onChange={(e) => setSearch(e.target.value)}
-          className="pl-9"
         />
       </div>
 
-      {/* Category table */}
-      <div className="overflow-x-auto rounded-xl border bg-card">
-        <table className="w-full text-left text-sm">
-          <thead className="border-b bg-muted/50">
-            <tr>
-              <th className="p-4 font-medium">Name</th>
-              <th className="p-4 font-medium">Slug</th>
-              <th className="p-4 text-right font-medium">Actions</th>
-            </tr>
-          </thead>
-
-          <tbody>
+      {filteredCategories.length === 0 ? (
+        <p className="rounded-xl border bg-card p-10 text-center text-muted-foreground">
+          No categories found.
+        </p>
+      ) : (
+        <>
+          <ul
+            role="list"
+            aria-label="Categories"
+            className="grid gap-4 sm:grid-cols-2 xl:hidden"
+          >
             {filteredCategories.map((category) => (
-              <tr
-                key={category.id}
-                className="border-b last:border-0 hover:bg-muted/30"
-              >
-                <td className="p-4 font-medium">{category.name}</td>
-
-                <td className="p-4 text-muted-foreground">{category.slug}</td>
-
-                <td className="p-4">
-                  <div className="flex justify-end gap-2">
-                    <Button
-                      size="sm"
-                      variant="outline"
-                      disabled={busy}
-                      onClick={() => openEditForm(category)}
-                    >
-                      <Pencil className="size-4" />
-                      Edit
-                    </Button>
-
-                    <Button
-                      size="sm"
-                      variant="destructive"
-                      disabled={busy}
-                      onClick={() => deleteCategory(category)}
-                    >
-                      <Trash2 className="size-4" />
-                      {deleting === category.id ? "Deleting..." : "Delete"}
-                    </Button>
-                  </div>
-                </td>
-              </tr>
+              <li key={category.id} className="min-w-0">
+                <Card className="h-full">
+                  <CardHeader className="flex-1 wrap-anywhere">
+                    <h2 className="text-base font-semibold">{category.name}</h2>
+                    <p className="text-muted-foreground">
+                      Slug: {category.slug}
+                    </p>
+                  </CardHeader>
+                  <CardFooter className="flex-wrap gap-2">
+                    {categoryActions(category)}
+                  </CardFooter>
+                </Card>
+              </li>
             ))}
+          </ul>
 
-            {!filteredCategories.length && (
-              <tr>
-                <td
-                  colSpan={3}
-                  className="p-10 text-center text-muted-foreground"
-                >
-                  No categories found.
-                </td>
-              </tr>
-            )}
-          </tbody>
-        </table>
-      </div>
+          <div className="hidden overflow-x-auto rounded-xl border bg-card xl:block">
+            <table className="w-full text-left text-sm">
+              <thead className="border-b bg-muted/50">
+                <tr>
+                  <th className="p-4 font-medium">Name</th>
+                  <th className="p-4 font-medium">Slug</th>
+                  <th className="p-4 text-right font-medium">Actions</th>
+                </tr>
+              </thead>
+
+              <tbody>
+                {filteredCategories.map((category) => (
+                  <tr
+                    key={category.id}
+                    className="border-b last:border-0 hover:bg-muted/30"
+                  >
+                    <td className="p-4 font-medium">{category.name}</td>
+
+                    <td className="p-4 text-muted-foreground">
+                      {category.slug}
+                    </td>
+
+                    <td className="p-4">
+                      <div className="flex justify-end gap-2">
+                        {categoryActions(category)}
+                      </div>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </>
+      )}
 
       <p className="text-sm text-muted-foreground">
         Showing {filteredCategories.length} of {categories.length} categories

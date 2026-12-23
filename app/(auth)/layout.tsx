@@ -1,5 +1,11 @@
 import Link from "next/link";
-import { BookOpen, GraduationCap, Lightbulb, Pencil, Sparkle } from "lucide-react";
+import {
+  BookOpen,
+  GraduationCap,
+  Lightbulb,
+  Pencil,
+  Sparkle,
+} from "lucide-react";
 
 export default function AuthLayout({
   children,

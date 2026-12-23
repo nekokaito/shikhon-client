@@ -3,7 +3,10 @@ import { ButtonLink } from "@/components/ui/button";
 
 export default function Mission() {
   return (
-    <section id="about" className="relative scroll-mt-20 overflow-hidden bg-primary px-6 py-24 text-center text-white">
+    <section
+      id="about"
+      className="relative scroll-mt-20 overflow-hidden bg-primary px-6 py-24 text-center text-white"
+    >
       <Sparkles
         aria-hidden="true"
         className="absolute left-10 top-10 size-16 text-accent"
@@ -12,9 +15,7 @@ export default function Mission() {
       <div className="relative mx-auto max-w-4xl space-y-8">
         <h2 className="font-heading text-4xl leading-tight md:text-6xl">
           We believe everyone deserves the joy of{" "}
-          <span className="font-script text-accent">
-            creative learning.
-          </span>
+          <span className="font-script text-accent">creative learning.</span>
         </h2>
 
         <p className="mx-auto max-w-lg text-white/80">

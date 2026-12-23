@@ -31,7 +31,10 @@ const features = [
 
 export default function Features() {
   return (
-    <section aria-labelledby="features-title" className="relative mx-auto max-w-7xl px-6 py-16">
+    <section
+      aria-labelledby="features-title"
+      className="relative mx-auto max-w-7xl px-6 py-16"
+    >
       <div aria-hidden="true" data-feature-art className="pointer-events-none">
         <div className="absolute top-4 left-6 flex -rotate-18 -space-x-2 min-[1440px]:top-35 min-[1440px]:-left-16 min-[1536px]:-left-26 min-[1720px]:-left-47">
           {Array.from({ length: 5 }, (_, index) => (
@@ -44,7 +47,10 @@ export default function Features() {
         <Badge className="absolute top-3 right-6 size-9 rotate-12 fill-accent stroke-none min-[1440px]:top-24 min-[1440px]:-right-15 min-[1440px]:size-14 min-[1536px]:-right-26 min-[1536px]:size-18 min-[1720px]:-right-47" />
       </div>
 
-      <h2 id="features-title" className="mb-10 font-heading text-4xl font-bold md:text-5xl">
+      <h2
+        id="features-title"
+        className="mb-10 font-heading text-4xl font-bold md:text-5xl"
+      >
         Learning made{" "}
         <span className="font-script font-normal text-primary">different.</span>
       </h2>
@@ -68,10 +74,14 @@ export default function Features() {
               <h3 className="font-heading text-3xl font-bold">
                 {feature.title}
                 <br />
-                <span className="font-script font-normal">{feature.accent}</span>
+                <span className="font-script font-normal">
+                  {feature.accent}
+                </span>
               </h3>
 
-              <p className="mt-auto text-sm leading-relaxed">{feature.description}</p>
+              <p className="mt-auto text-sm leading-relaxed">
+                {feature.description}
+              </p>
             </div>
           </div>
         ))}

@@ -5,7 +5,12 @@ import { Archive, BookOpen, Eye } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { ButtonLink } from "@/components/ui/button-link";
-import { Card, CardContent, CardFooter, CardHeader } from "@/components/ui/card";
+import {
+  Card,
+  CardContent,
+  CardFooter,
+  CardHeader,
+} from "@/components/ui/card";
 import type { AdminCourse, CourseStatus } from "@/types/course";
 
 const priceFormat = new Intl.NumberFormat("en-BD", {
@@ -48,7 +53,9 @@ interface AdminCourseTableProps {
 }
 
 function CourseStatusBadge({ status }: { status: CourseStatus }) {
-  return <Badge className={`capitalize ${statusClasses[status]}`}>{status}</Badge>;
+  return (
+    <Badge className={`capitalize ${statusClasses[status]}`}>{status}</Badge>
+  );
 }
 
 function CourseActions({
@@ -58,7 +65,11 @@ function CourseActions({
 }: Omit<AdminCourseTableProps, "courses"> & { course: AdminCourse }) {
   const archived = course.status === "archived";
   const draft = course.status === "draft";
-  const action = archived ? "Restore to draft" : draft ? "Publish" : "Unpublish";
+  const action = archived
+    ? "Restore to draft"
+    : draft
+      ? "Publish"
+      : "Unpublish";
 
   return (
     <>
@@ -72,7 +83,10 @@ function CourseActions({
         Details &amp; lessons
       </ButtonLink>
       {updating === course.id ? (
-        <span className="self-center whitespace-nowrap text-muted-foreground" role="status">
+        <span
+          className="self-center whitespace-nowrap text-muted-foreground"
+          role="status"
+        >
           Updating…
         </span>
       ) : (
@@ -81,7 +95,9 @@ function CourseActions({
             size="sm"
             variant="outline"
             disabled={updating !== null}
-            onClick={() => onStatusChange(course, draft ? "published" : "draft")}
+            onClick={() =>
+              onStatusChange(course, draft ? "published" : "draft")
+            }
           >
             {action}
           </Button>
@@ -109,15 +125,26 @@ export default function AdminCourseTable({
 }: AdminCourseTableProps) {
   return (
     <>
-      <ul role="list" aria-label="Courses" className="grid gap-4 sm:grid-cols-2 xl:hidden">
+      <ul
+        role="list"
+        aria-label="Courses"
+        className="grid gap-4 sm:grid-cols-2 xl:hidden"
+      >
         {courses.map((course) => (
           <li key={course.id} className="min-w-0">
             <Card className="h-full">
               <CardHeader className="flex items-start gap-3">
-                <CourseThumbnail key={course.thumbnail_url} url={course.thumbnail_url} />
+                <CourseThumbnail
+                  key={course.thumbnail_url}
+                  url={course.thumbnail_url}
+                />
                 <div className="min-w-0 flex-1 space-y-1">
-                  <h2 className="text-base font-semibold wrap-anywhere">{course.title}</h2>
-                  <p className="wrap-anywhere text-muted-foreground">{course.instructor_name}</p>
+                  <h2 className="text-base font-semibold wrap-anywhere">
+                    {course.title}
+                  </h2>
+                  <p className="wrap-anywhere text-muted-foreground">
+                    {course.instructor_name}
+                  </p>
                 </div>
                 <CourseStatusBadge status={course.status} />
               </CardHeader>
@@ -138,7 +165,11 @@ export default function AdminCourseTable({
                 </dl>
               </CardContent>
               <CardFooter className="flex-wrap gap-2">
-                <CourseActions course={course} updating={updating} onStatusChange={onStatusChange} />
+                <CourseActions
+                  course={course}
+                  updating={updating}
+                  onStatusChange={onStatusChange}
+                />
               </CardFooter>
             </Card>
           </li>
@@ -192,7 +223,11 @@ export default function AdminCourseTable({
                 </td>
                 <td className="p-4">
                   <div className="flex justify-end gap-2">
-                    <CourseActions course={course} updating={updating} onStatusChange={onStatusChange} />
+                    <CourseActions
+                      course={course}
+                      updating={updating}
+                      onStatusChange={onStatusChange}
+                    />
                   </div>
                 </td>
               </tr>

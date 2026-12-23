@@ -1,20 +1,14 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import {
-  Users,
-  GraduationCap,
-  BookOpen,
-  ShieldBan,
-  Search,
-} from "lucide-react";
+import { Users, GraduationCap, BookOpen, ShieldBan } from "lucide-react";
 import { isAxiosError } from "axios";
 import { toast } from "sonner";
 
 import api from "@/lib/axios";
 import useAuth from "@/hooks/useAuth";
 import UserTable from "@/components/dashboard/UserTable";
-import { Input } from "@/components/ui/input";
+import DashboardSearch from "@/components/dashboard/DashboardSearch";
 import { Button } from "@/components/ui/button";
 import type { ManagedUser, Role } from "@/types/auth";
 
@@ -114,8 +108,7 @@ export default function AdminUsersPage() {
       item.name.toLowerCase().includes(searchTerm) ||
       item.email.toLowerCase().includes(searchTerm);
 
-    const matchesRole =
-      roleFilter === "all" || item.role === roleFilter;
+    const matchesRole = roleFilter === "all" || item.role === roleFilter;
 
     return matchesSearch && matchesRole;
   });
@@ -156,9 +149,7 @@ export default function AdminUsersPage() {
   if (error) {
     return (
       <div className="space-y-3 py-10 text-center">
-        <p className="text-muted-foreground">
-          Failed to load users.
-        </p>
+        <p className="text-muted-foreground">Failed to load users.</p>
 
         <Button
           variant="outline"
@@ -182,14 +173,9 @@ export default function AdminUsersPage() {
       {/* Statistics */}
       <div className="grid grid-cols-2 gap-4 xl:grid-cols-4">
         {stats.map(({ label, value, icon: Icon }) => (
-          <div
-            key={label}
-            className="space-y-3 rounded-xl border bg-card p-5"
-          >
+          <div key={label} className="space-y-3 rounded-xl border bg-card p-5">
             <div className="flex items-center justify-between gap-2">
-              <p className="text-sm text-muted-foreground">
-                {label}
-              </p>
+              <p className="text-sm text-muted-foreground">{label}</p>
 
               <Icon className="size-5 shrink-0 text-primary" />
             </div>
@@ -200,16 +186,13 @@ export default function AdminUsersPage() {
       </div>
 
       {/* Search and filter */}
-      <div className="flex flex-col gap-3 sm:flex-row">
-        <div className="relative flex-1">
-          <Search className="absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
-
-          <Input
+      <div className="flex flex-col gap-4 py-1 sm:flex-row">
+        <div className="flex-1">
+          <DashboardSearch
             aria-label="Search users"
             placeholder="Search by name or email..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            className="pl-9"
           />
         </div>
 
@@ -217,7 +200,7 @@ export default function AdminUsersPage() {
           aria-label="Filter by role"
           value={roleFilter}
           onChange={(e) => setRoleFilter(e.target.value)}
-          className="h-9 rounded-md border bg-background px-3 text-sm"
+          className="h-11 rounded-lg border bg-card px-4 text-sm"
         >
           <option value="all">All roles</option>
           <option value="student">Students</option>

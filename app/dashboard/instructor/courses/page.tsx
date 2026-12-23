@@ -7,7 +7,29 @@ import { toast } from "sonner";
 import api from "@/lib/axios";
 import { Button } from "@/components/ui/button";
 import { ButtonLink } from "@/components/ui/button-link";
+import {
+  Card,
+  CardContent,
+  CardFooter,
+  CardHeader,
+} from "@/components/ui/card";
 import type { Course } from "@/types/course";
+
+const statusClasses: Record<Course["status"], string> = {
+  published: "bg-green-100 text-green-700",
+  draft: "bg-yellow-100 text-yellow-700",
+  archived: "bg-slate-100 text-slate-600",
+};
+
+function CourseStatusBadge({ status }: { status: Course["status"] }) {
+  return (
+    <span
+      className={`shrink-0 rounded-full px-3 py-1 text-xs capitalize ${statusClasses[status]}`}
+    >
+      {status}
+    </span>
+  );
+}
 
 export default function InstructorCoursesPage() {
   const [courses, setCourses] = useState<Course[]>([]);
@@ -93,6 +115,38 @@ export default function InstructorCoursesPage() {
     },
   ];
 
+  function courseActions(course: Course) {
+    return (
+      <>
+        <ButtonLink
+          href={`/dashboard/instructor/courses/${course.id}/edit`}
+          variant="outline"
+          size="sm"
+        >
+          <Pencil size={16} />
+          Edit
+        </ButtonLink>
+        <ButtonLink
+          href={`/dashboard/instructor/courses/${course.id}/lessons`}
+          variant="outline"
+          size="sm"
+        >
+          <ListVideo className="size-4" />
+          Lessons
+        </ButtonLink>
+        <Button
+          variant="ghost"
+          size="sm"
+          disabled={course.status === "archived" || archiving !== null}
+          onClick={() => archiveCourse(course.id)}
+        >
+          <Archive size={16} />
+          {archiving === course.id ? "Archiving…" : "Archive"}
+        </Button>
+      </>
+    );
+  }
+
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
@@ -135,95 +189,99 @@ export default function InstructorCoursesPage() {
             ))}
           </div>
 
-          {/* Course Table */}
-          <div className="overflow-x-auto rounded-2xl border bg-white">
-            {courses.length === 0 ? (
-              <div className="space-y-4 p-12 text-center">
-                <BookOpen className="mx-auto text-slate-400" />
+          {courses.length === 0 ? (
+            <div className="space-y-4 rounded-2xl border bg-white p-12 text-center">
+              <BookOpen className="mx-auto text-slate-400" />
 
-                <h2 className="font-semibold">No courses yet</h2>
+              <h2 className="font-semibold">No courses yet</h2>
 
-                <p className="text-sm text-slate-500">
-                  Create your first course to get started.
-                </p>
+              <p className="text-sm text-slate-500">
+                Create your first course to get started.
+              </p>
 
-                <ButtonLink href="/dashboard/instructor/courses/create">
-                  Create Course
-                </ButtonLink>
-              </div>
-            ) : (
-              <table className="w-full text-left text-sm">
-                <thead className="border-b bg-slate-50 text-slate-500">
-                  <tr>
-                    <th className="p-4">Course</th>
-                    <th className="p-4">Price</th>
-                    <th className="p-4">Level</th>
-                    <th className="p-4">Status</th>
-                    <th className="p-4">Actions</th>
-                  </tr>
-                </thead>
+              <ButtonLink href="/dashboard/instructor/courses/create">
+                Create Course
+              </ButtonLink>
+            </div>
+          ) : (
+            <>
+              <ul
+                role="list"
+                aria-label="My courses"
+                className="grid gap-4 sm:grid-cols-2 xl:hidden"
+              >
+                {courses.map((course) => (
+                  <li key={course.id} className="min-w-0">
+                    <Card className="h-full">
+                      <CardHeader className="flex items-start justify-between gap-3">
+                        <h2 className="text-base font-semibold wrap-anywhere">
+                          {course.title}
+                        </h2>
+                        <CourseStatusBadge status={course.status} />
+                      </CardHeader>
+                      <CardContent className="flex-1">
+                        <dl className="grid grid-cols-2 gap-3">
+                          <div>
+                            <dt className="text-xs text-muted-foreground">
+                              Price
+                            </dt>
+                            <dd>৳{Number(course.price).toLocaleString()}</dd>
+                          </div>
+                          <div>
+                            <dt className="text-xs text-muted-foreground">
+                              Level
+                            </dt>
+                            <dd className="capitalize">{course.level}</dd>
+                          </div>
+                        </dl>
+                      </CardContent>
+                      <CardFooter className="flex-wrap gap-2">
+                        {courseActions(course)}
+                      </CardFooter>
+                    </Card>
+                  </li>
+                ))}
+              </ul>
 
-                <tbody>
-                  {courses.map((course) => (
-                    <tr key={course.id} className="border-b last:border-0">
-                      <td className="p-4 font-medium">{course.title}</td>
-
-                      <td className="whitespace-nowrap p-4">
-                        ৳{Number(course.price).toLocaleString()}
-                      </td>
-
-                      <td className="p-4 capitalize">{course.level}</td>
-
-                      <td className="p-4">
-                        <span
-                          className={`rounded-full px-3 py-1 text-xs capitalize ${
-                            course.status === "published"
-                              ? "bg-green-100 text-green-700"
-                              : course.status === "draft"
-                                ? "bg-yellow-100 text-yellow-700"
-                                : "bg-slate-100 text-slate-600"
-                          }`}
-                        >
-                          {course.status}
-                        </span>
-                      </td>
-
-                      <td className="p-4">
-                        <div className="flex gap-2">
-                          <ButtonLink
-                            href={`/dashboard/instructor/courses/${course.id}/edit`}
-                            variant="outline"
-                            aria-label="Edit course"
-                          >
-                            <Pencil size={16} />
-                          </ButtonLink>
-
-                          <Button
-                            variant="ghost"
-                            aria-label="Archive course"
-                            disabled={
-                              course.status === "archived" || archiving !== null
-                            }
-                            onClick={() => archiveCourse(course.id)}
-                          >
-                            <Archive size={16} />
-                          </Button>
-                          <ButtonLink
-                            href={`/dashboard/instructor/courses/${course.id}/lessons`}
-                            variant="outline"
-                            size="sm"
-                          >
-                            <ListVideo className="size-4" />
-                            Lessons
-                          </ButtonLink>
-                        </div>
-                      </td>
+              <div className="hidden overflow-x-auto rounded-2xl border bg-white xl:block">
+                <table className="w-full text-left text-sm">
+                  <thead className="border-b bg-slate-50 text-slate-500">
+                    <tr>
+                      <th className="p-4">Course</th>
+                      <th className="p-4">Price</th>
+                      <th className="p-4">Level</th>
+                      <th className="p-4">Status</th>
+                      <th className="p-4">Actions</th>
                     </tr>
-                  ))}
-                </tbody>
-              </table>
-            )}
-          </div>
+                  </thead>
+
+                  <tbody>
+                    {courses.map((course) => (
+                      <tr key={course.id} className="border-b last:border-0">
+                        <td className="p-4 font-medium">{course.title}</td>
+
+                        <td className="whitespace-nowrap p-4">
+                          ৳{Number(course.price).toLocaleString()}
+                        </td>
+
+                        <td className="p-4 capitalize">{course.level}</td>
+
+                        <td className="p-4">
+                          <CourseStatusBadge status={course.status} />
+                        </td>
+
+                        <td className="p-4">
+                          <div className="flex gap-2">
+                            {courseActions(course)}
+                          </div>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </>
+          )}
         </>
       )}
     </div>

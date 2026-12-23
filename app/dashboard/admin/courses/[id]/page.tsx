@@ -49,7 +49,9 @@ function CourseDetails({ id }: { id: string }) {
   if (error) {
     return (
       <div className="space-y-3 py-10 text-center">
-        <p role="alert" className="text-muted-foreground">{error}</p>
+        <p role="alert" className="text-muted-foreground">
+          {error}
+        </p>
         <Button
           variant="outline"
           onClick={() => {
@@ -81,8 +83,12 @@ function CourseDetails({ id }: { id: string }) {
     <>
       <section className="space-y-5 rounded-xl border bg-card p-5">
         <div className="flex flex-wrap items-center gap-3">
-          <h1 className="text-2xl font-semibold wrap-anywhere">{course.title}</h1>
-          <Badge variant="secondary" className="capitalize">{course.status}</Badge>
+          <h1 className="text-2xl font-semibold wrap-anywhere">
+            {course.title}
+          </h1>
+          <Badge variant="secondary" className="capitalize">
+            {course.status}
+          </Badge>
         </div>
         <p className="whitespace-pre-wrap wrap-anywhere text-sm text-muted-foreground">
           {course.description}
@@ -102,20 +108,29 @@ function CourseDetails({ id }: { id: string }) {
           Lessons ({lessons.length})
         </h2>
         {lessons.length === 0 ? (
-          <p className="p-8 text-center text-sm text-muted-foreground">No lessons yet.</p>
+          <p className="p-8 text-center text-sm text-muted-foreground">
+            No lessons yet.
+          </p>
         ) : (
           <ol className="divide-y">
             {lessons.map((lesson) => (
               <li key={lesson.id} className="space-y-2 p-4">
                 <div className="flex flex-wrap items-center gap-2">
-                  <h3 className="font-medium wrap-anywhere">{lesson.position}. {lesson.title}</h3>
-                  <Badge variant="outline">{lesson.is_preview ? "Free preview" : "Enrolled students"}</Badge>
+                  <h3 className="font-medium wrap-anywhere">
+                    {lesson.position}. {lesson.title}
+                  </h3>
+                  <Badge variant="outline">
+                    {lesson.is_preview ? "Free preview" : "Enrolled students"}
+                  </Badge>
                 </div>
                 <p className="text-sm text-muted-foreground">
-                  {Math.floor(lesson.duration_seconds / 60)}m {lesson.duration_seconds % 60}s
+                  {Math.floor(lesson.duration_seconds / 60)}m{" "}
+                  {lesson.duration_seconds % 60}s
                 </p>
                 {lesson.description && (
-                  <p className="whitespace-pre-wrap wrap-anywhere text-sm">{lesson.description}</p>
+                  <p className="whitespace-pre-wrap wrap-anywhere text-sm">
+                    {lesson.description}
+                  </p>
                 )}
                 {/^https?:\/\//i.test(lesson.video_url) && (
                   <ButtonLink
