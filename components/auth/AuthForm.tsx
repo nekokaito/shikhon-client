@@ -38,7 +38,7 @@ export function AuthForm({
   return (
     <>
       <header>
-        <h1 className="font-(family-name:--font-bubblegum-sans) text-4xl sm:text-5xl">
+        <h1 className="font-heading text-4xl sm:text-5xl">
           {title}
         </h1>
         <p className="mt-2 text-sm leading-relaxed text-slate-600">

@@ -7,13 +7,13 @@ export default function AuthLayout({
   children: React.ReactNode;
 }) {
   return (
-    <main className="grid min-h-dvh place-items-center bg-violet-50/70 px-3 py-4 font-(family-name:--font-geist-sans) text-slate-950 [--primary:#6942d9] sm:px-8 sm:py-8">
+    <main className="grid min-h-dvh place-items-center bg-violet-50/70 px-3 py-4 text-slate-950 [--primary:#6942d9] sm:px-8 sm:py-8">
       <div className="grid w-full max-w-6xl rounded-4xl border border-violet-100 bg-white p-2 shadow-xl shadow-violet-950/5 sm:p-3 lg:min-h-168 lg:grid-cols-2">
         <div className="hidden flex-col justify-between gap-8 overflow-hidden rounded-3xl bg-primary px-10 py-11 text-white lg:flex xl:px-14">
           <div>
             <p className="text-5xl leading-tight font-semibold tracking-tight xl:text-6xl">
               Make room for{" "}
-              <span className="font-serif font-normal text-amber-300 italic">
+              <span className="font-script font-normal text-amber-300">
                 curiosity.
               </span>
             </p>
