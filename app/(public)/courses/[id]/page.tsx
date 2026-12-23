@@ -4,7 +4,7 @@ import { Suspense, useEffect, useState } from "react";
 import { useParams } from "next/navigation";
 import { isAxiosError } from "axios";
 import { ArrowLeft, BookOpen, Clock } from "lucide-react";
-import { toast } from "sonner";
+import CheckoutForm from "@/components/courses/CheckoutForm";
 import api from "@/lib/axios";
 import { formatCourseDuration, formatCoursePrice } from "@/lib/courses";
 import useAuth from "@/hooks/useAuth";
@@ -19,29 +19,71 @@ import type { PublicLesson } from "@/types/lesson";
 
 function EnrollmentButton({ id }: { id: string }) {
   const { user, loading } = useAuth();
+
+  const [showCheckout, setShowCheckout] = useState(false);
+  const [enrolled, setEnrolled] = useState<boolean | null>(null);
+
   const className = "h-11 w-full";
 
-  if (loading)
+  useEffect(() => {
+    if (user?.role !== "student") return;
+
+    const controller = new AbortController();
+
+    api
+      .get(`/enrollments/check/${id}`, {
+        signal: controller.signal,
+      })
+      .then(({ data }) => setEnrolled(data.enrolled))
+      .catch(() => {
+        if (!controller.signal.aborted) setEnrolled(null);
+      });
+
+    return () => controller.abort();
+  }, [id, user]);
+
+  if (loading) {
     return (
       <Button disabled className={className}>
-        Enroll Now
+        Please wait...
       </Button>
     );
+  }
+
   if (!user) {
     const next = encodeURIComponent(`/courses/${id}`);
+
     return (
       <ButtonLink href={`/login?next=${next}`} className={className}>
         Enroll Now
       </ButtonLink>
     );
   }
+
   if (user.role !== "student") return null;
 
+  if (enrolled) {
+    return (
+      <ButtonLink href="/dashboard/student/courses" className={className}>
+        Go to My Courses
+      </ButtonLink>
+    );
+  }
+
+  if (enrolled === null) {
+    return (
+      <Button disabled className={className}>
+        Checking enrollment...
+      </Button>
+    );
+  }
+
+  if (showCheckout) {
+    return <CheckoutForm courseId={id} />;
+  }
+
   return (
-    <Button
-      className={className}
-      onClick={() => toast.info("Enrollment is not available yet.")}
-    >
+    <Button className={className} onClick={() => setShowCheckout(true)}>
       Enroll Now
     </Button>
   );
