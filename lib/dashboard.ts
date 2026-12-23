@@ -6,80 +6,44 @@ import {
   Layers,
   CreditCard,
   UserRound,
+  type LucideIcon,
 } from "lucide-react";
 
+type Role = "student" | "instructor" | "admin";
+
+function createLink(name: string, href: string, icon: LucideIcon) {
+  return { name, href, icon };
+}
+
+function createDashboardLinks(role: Role) {
+  const base = `/dashboard/${role}`;
+
+  const overview = createLink("Overview", base, LayoutDashboard);
+  const courses = createLink("My Courses", `${base}/courses`, BookOpen);
+  const payments = createLink("Payments", `${base}/payments`, CreditCard);
+  const profile = createLink("Profile", "/dashboard/profile", UserRound);
+
+  const roleLinks = {
+    student: [courses, payments],
+
+    instructor: [
+      courses,
+      createLink("Create Course", `${base}/courses/create`, PlusCircle),
+    ],
+
+    admin: [
+      createLink("Users", `${base}/users`, Users),
+      createLink("Courses", `${base}/courses`, BookOpen),
+      createLink("Categories", `${base}/categories`, Layers),
+      payments,
+    ],
+  };
+
+  return [overview, ...roleLinks[role], profile];
+}
+
 export const dashboardLinks = {
-  student: [
-    {
-      name: "Overview",
-      href: "/dashboard/student",
-      icon: LayoutDashboard,
-    },
-    {
-      name: "My Courses",
-      href: "/dashboard/student/courses",
-      icon: BookOpen,
-    },
-    {
-      name: "Payments",
-      href: "/dashboard/student/payments",
-      icon: CreditCard,
-    },
-    {
-      name: "Profile",
-      href: "/dashboard/student/profile",
-      icon: UserRound,
-    },
-  ],
-
-  instructor: [
-    {
-      name: "Overview",
-      href: "/dashboard/instructor",
-      icon: LayoutDashboard,
-    },
-    {
-      name: "My Courses",
-      href: "/dashboard/instructor/courses",
-      icon: BookOpen,
-    },
-    {
-      name: "Create Course",
-      href: "/dashboard/instructor/courses/create",
-      icon: PlusCircle,
-    },
-    {
-      name: "Profile",
-      href: "/dashboard/instructor/profile",
-      icon: UserRound,
-    },
-  ],
-
-  admin: [
-    {
-      name: "Overview",
-      href: "/dashboard/admin",
-      icon: LayoutDashboard,
-    },
-    {
-      name: "Users",
-      href: "/dashboard/admin/users",
-      icon: Users,
-    },
-    {
-      name: "Courses",
-      href: "/dashboard/admin/courses",
-      icon: BookOpen,
-    },
-    {
-      name: "Categories",
-      href: "/dashboard/admin/categories",
-      icon: Layers,
-    },
-    {
-      name: "Payments",
-      href: "/dashboard/admin/payments",
-      icon: CreditCard,
-    },
-  ],
+  student: createDashboardLinks("student"),
+  instructor: createDashboardLinks("instructor"),
+  admin: createDashboardLinks("admin"),
 };

@@ -30,31 +30,33 @@ export default function Sidebar({ open, onClose }: Props) {
     <>
       {open && (
         <div
-          className="fixed inset-0 z-40 bg-black/40 lg:hidden"
+          className="fixed inset-0 z-40 bg-slate-950/35 lg:hidden"
           onClick={onClose}
           aria-hidden="true"
         />
       )}
 
       <aside
-        className={`fixed inset-y-0 left-0 z-50 flex h-dvh w-64 shrink-0 flex-col border-r bg-white transition-transform lg:sticky lg:top-0 lg:translate-x-0 ${
-          open ? "translate-x-0" : "-translate-x-full"
+        className={`fixed inset-y-0 left-0 z-50 h-dvh w-64 max-w-[85vw] shrink-0 flex-col border-r border-violet-100 bg-white lg:sticky lg:top-0 lg:flex ${
+          open ? "flex" : "hidden"
         }`}
       >
         {/* Logo */}
-        <div className="flex h-20 items-center justify-between px-6">
+        <div className="flex h-18 shrink-0 items-center justify-between px-5">
           <Link
             href="/"
-            className="flex items-center gap-2 text-2xl font-bold tracking-tight text-primary"
+            className="flex items-center gap-2 font-heading text-2xl font-bold tracking-tight text-foreground"
           >
-            <GraduationCap size={28} />
+            <span className="grid size-9 place-items-center rounded-xl bg-primary text-white">
+              <GraduationCap aria-hidden="true" size={21} />
+            </span>
             shikhon.
           </Link>
 
           <button
             type="button"
             aria-label="Close sidebar"
-            className="lg:hidden"
+            className="grid size-9 place-items-center rounded-lg text-slate-600 hover:bg-violet-50 lg:hidden"
             onClick={onClose}
           >
             <X size={20} />
@@ -62,7 +64,7 @@ export default function Sidebar({ open, onClose }: Props) {
         </div>
 
         {/* Navigation */}
-        <nav className="flex-1 space-y-1 overflow-y-auto px-4">
+        <nav aria-label="Dashboard navigation" className="flex-1 space-y-1 overflow-y-auto px-3 pt-3">
           {links.map((link) => {
             const active = pathname === link.href;
 
@@ -74,8 +76,8 @@ export default function Sidebar({ open, onClose }: Props) {
                 aria-current={active ? "page" : undefined}
                 className={`flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium ${
                   active
-                    ? "bg-violet-100 text-primary"
-                    : "text-slate-600 hover:bg-slate-100"
+                    ? "bg-violet-100 font-bold text-primary"
+                    : "text-slate-600 hover:bg-violet-50 hover:text-primary"
                 }`}
               >
                 <link.icon size={19} />
@@ -86,10 +88,10 @@ export default function Sidebar({ open, onClose }: Props) {
         </nav>
 
         {/* Bottom Navigation */}
-        <div className="space-y-1 border-t p-4">
+        <div className="space-y-1 border-t border-violet-100 p-3">
           <Link
             href="/"
-            className="flex items-center gap-3 rounded-xl px-4 py-3 text-sm text-slate-600 hover:bg-slate-100"
+            className="flex items-center gap-3 rounded-xl px-4 py-3 text-sm text-slate-600 hover:bg-violet-50 hover:text-primary"
           >
             <ArrowLeft size={19} />
             Back to home

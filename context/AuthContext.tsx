@@ -13,7 +13,10 @@ import type {
   AuthContextType,
 } from "@/types/auth";
 
-export const AuthContext = createContext<AuthContextType | null>(null);
+export const AuthContext = createContext<
+  (AuthContextType & { updateUser: (updatedUser: User) => void }) | null
+>(null);
+
 
 export default function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
@@ -73,6 +76,12 @@ export default function AuthProvider({ children }: { children: ReactNode }) {
     return saveSession(res.data);
   }
 
+  // Update User
+
+  function updateUser(updatedUser: User) {
+    setUser(updatedUser);
+  }
+
   // Logout
   function logout() {
     localStorage.removeItem("token");
@@ -87,6 +96,7 @@ export default function AuthProvider({ children }: { children: ReactNode }) {
         login,
         register,
         googleLogin,
+        updateUser,
         logout,
       }}
     >

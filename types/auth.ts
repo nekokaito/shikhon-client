@@ -4,7 +4,7 @@ export interface User {
   id: number;
   name: string;
   email: string;
-  avatar_url: string | null;
+  avatar_url?: string | null;
   role: Role;
   is_blocked: boolean;
 }
