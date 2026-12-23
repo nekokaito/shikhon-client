@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Plus, Pencil, Archive, BookOpen } from "lucide-react";
+import { Plus, Pencil, Archive, BookOpen, ListVideo } from "lucide-react";
 import { toast } from "sonner";
 
 import api from "@/lib/axios";
@@ -208,6 +208,14 @@ export default function InstructorCoursesPage() {
                           >
                             <Archive size={16} />
                           </Button>
+                          <ButtonLink
+                            href={`/dashboard/instructor/courses/${course.id}/lessons`}
+                            variant="outline"
+                            size="sm"
+                          >
+                            <ListVideo className="size-4" />
+                            Lessons
+                          </ButtonLink>
                         </div>
                       </td>
                     </tr>
