@@ -5,8 +5,16 @@ import Image from "next/image";
 import { BookOpen } from "lucide-react";
 import { publicMediaUrl } from "@/lib/courses";
 
-export default function CourseThumbnail({ url }: { url: string | null }) {
-  const src = publicMediaUrl(url)?.href;
+export default function CourseThumbnail({
+  url,
+  previewUrl,
+  alt = "",
+}: {
+  url: string | null;
+  previewUrl?: string;
+  alt?: string;
+}) {
+  const src = previewUrl ?? publicMediaUrl(url)?.href;
   const [failedImage, setFailedImage] = useState<string>();
 
   return (
@@ -14,7 +22,7 @@ export default function CourseThumbnail({ url }: { url: string | null }) {
       {src && failedImage !== src ? (
         <Image
           src={src}
-          alt=""
+          alt={alt}
           fill
           unoptimized
           className="object-cover"

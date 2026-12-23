@@ -47,7 +47,6 @@ export interface CourseFormData {
   slug: string;
   description: string;
   category_id: Category["id"];
-  thumbnail_url: string | null;
   price: number;
   level: CourseLevel;
   status: CourseStatus;

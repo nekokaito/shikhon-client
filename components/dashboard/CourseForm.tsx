@@ -1,11 +1,14 @@
 "use client";
 
-import { useEffect, useState, type FormEvent } from "react";
+import { useEffect, useState, type ChangeEvent, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import axios from "axios";
+import { Upload } from "lucide-react";
 import { toast } from "sonner";
 
 import api from "@/lib/axios";
+import { publicMediaUrl } from "@/lib/courses";
+import CourseThumbnail from "@/components/courses/CourseThumbnail";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
@@ -20,6 +23,9 @@ import type {
   CourseStatus,
 } from "@/types/course";
 
+const thumbnailTypes = ["image/jpeg", "image/png", "image/webp"];
+const maxThumbnailSize = 3 * 1024 * 1024;
+
 export default function CourseForm({ course }: { course?: Course }) {
   const router = useRouter();
 
@@ -27,18 +33,27 @@ export default function CourseForm({ course }: { course?: Course }) {
   const [loading, setLoading] = useState(true);
   const [categoryError, setCategoryError] = useState(false);
   const [saving, setSaving] = useState(false);
-  const [image, setImage] = useState<File | null>(null);
+  const [thumbnail, setThumbnail] = useState<{
+    file: File;
+    previewUrl: string;
+    uploadedUrl?: string;
+  } | null>(null);
+  const [thumbnailError, setThumbnailError] = useState("");
+  const previewUrl = thumbnail?.previewUrl;
 
   const [form, setForm] = useState<CourseFormData>({
     title: course?.title ?? "",
     slug: course?.slug ?? "",
     description: course?.description ?? "",
     category_id: course?.category_id ?? "",
-    thumbnail_url: course?.thumbnail_url ?? null,
     price: Number(course?.price ?? 0),
     level: course?.level ?? "beginner",
     status: course?.status ?? "draft",
   });
+
+  useEffect(() => {
+    if (previewUrl) return () => URL.revokeObjectURL(previewUrl);
+  }, [previewUrl]);
 
   useEffect(() => {
     api
@@ -61,6 +76,26 @@ export default function CourseForm({ course }: { course?: Course }) {
     }));
   }
 
+  function handleThumbnailChange(event: ChangeEvent<HTMLInputElement>) {
+    const file = event.currentTarget.files?.[0];
+    if (!file) return;
+
+    // The filename is displayed from state so the same file can be selected again.
+    event.currentTarget.value = "";
+
+    if (
+      !thumbnailTypes.includes(file.type) ||
+      file.size === 0 ||
+      file.size > maxThumbnailSize
+    ) {
+      setThumbnailError("Choose a JPG, PNG or WebP image up to 3 MB.");
+      return;
+    }
+
+    setThumbnailError("");
+    setThumbnail({ file, previewUrl: URL.createObjectURL(file) });
+  }
+
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
 
@@ -78,29 +113,30 @@ export default function CourseForm({ course }: { course?: Course }) {
       return;
     }
 
-    if (image && image.size > 3 * 1024 * 1024) {
-      toast.error("Image must be smaller than 3 MB");
-      return;
-    }
-
     setSaving(true);
 
     try {
-      let thumbnailUrl = form.thumbnail_url;
+      let thumbnailUrl = thumbnail?.uploadedUrl;
 
-      if (image) {
+      if (thumbnail && !thumbnailUrl) {
         const formData = new FormData();
-        formData.append("image", image);
+        formData.append("image", thumbnail.file);
 
         const { data } = await api.post<{ image_url: string }>(
           "/uploads/image",
           formData,
         );
 
-        thumbnailUrl = data.image_url;
+        if (
+          typeof data.image_url !== "string" ||
+          !publicMediaUrl(data.image_url)
+        ) {
+          toast.error("The upload did not return a valid image URL");
+          return;
+        }
 
-        updateField("thumbnail_url", thumbnailUrl);
-        setImage(null);
+        thumbnailUrl = data.image_url;
+        setThumbnail({ ...thumbnail, uploadedUrl: thumbnailUrl });
       }
 
       const payload = {
@@ -108,13 +144,18 @@ export default function CourseForm({ course }: { course?: Course }) {
         title: form.title.trim(),
         slug: form.slug.trim(),
         description: form.description.trim(),
-        thumbnail_url: thumbnailUrl,
       };
 
       if (course) {
-        await api.put(`/courses/${course.id}`, payload);
+        await api.put(`/courses/${course.id}`, {
+          ...payload,
+          thumbnail_url: thumbnailUrl,
+        });
       } else {
-        await api.post("/courses", payload);
+        await api.post("/courses", {
+          ...payload,
+          thumbnail_url: thumbnailUrl ?? null,
+        });
       }
 
       toast.success(course ? "Course updated" : "Course created");
@@ -131,39 +172,92 @@ export default function CourseForm({ course }: { course?: Course }) {
     }
   }
 
-  const selectClass = "h-10 w-full rounded-lg border bg-white px-3 text-sm";
+  const selectClass =
+    "h-10 w-full rounded-lg border bg-muted/40 px-3 text-sm outline-none focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/30";
+  const hasThumbnail = Boolean(previewUrl || course?.thumbnail_url);
 
   return (
     <form
       onSubmit={handleSubmit}
-      className="max-w-3xl space-y-6 rounded-2xl border bg-white p-6"
+      className="max-w-3xl space-y-6 rounded-2xl border bg-white p-4 shadow-sm sm:p-6"
     >
       <fieldset disabled={saving} className="space-y-6">
         {/* Thumbnail */}
-        <div className="space-y-2">
-          <Label htmlFor="thumbnail">Course Thumbnail</Label>
+        <div className="grid gap-4 rounded-xl border bg-muted p-3 sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] sm:items-center sm:p-4">
+          <div className="overflow-hidden rounded-lg border bg-white">
+            <CourseThumbnail
+              url={course?.thumbnail_url ?? null}
+              previewUrl={previewUrl}
+              alt={
+                previewUrl
+                  ? "Selected thumbnail preview"
+                  : "Current course thumbnail"
+              }
+            />
+          </div>
 
-          {form.thumbnail_url && (
-            <a
-              href={form.thumbnail_url}
-              target="_blank"
-              rel="noreferrer"
-              className="block text-sm text-primary underline"
-            >
-              View current thumbnail
-            </a>
-          )}
-
-          <Input
-            id="thumbnail"
-            type="file"
-            accept="image/jpeg,image/png,image/webp"
-            onChange={(e) => setImage(e.target.files?.[0] ?? null)}
-          />
-
-          <p className="text-xs text-slate-500">
-            JPG, PNG or WebP. Maximum 3 MB.
-          </p>
+          <div className="min-w-0 space-y-2">
+            <p id="thumbnail-label" className="text-sm font-medium">
+              Course Thumbnail
+            </p>
+            <div className="flex flex-wrap items-center gap-2">
+              <input
+                id="thumbnail"
+                type="file"
+                accept={thumbnailTypes.join(",")}
+                aria-labelledby="thumbnail-label"
+                aria-describedby={
+                  thumbnailError
+                    ? "thumbnail-help thumbnail-error"
+                    : "thumbnail-help"
+                }
+                aria-invalid={Boolean(thumbnailError)}
+                className="peer sr-only"
+                onChange={handleThumbnailChange}
+              />
+              <Label
+                htmlFor="thumbnail"
+                className="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-primary/20 bg-white px-3 py-2 text-primary hover:bg-primary/5 peer-focus-visible:ring-2 peer-focus-visible:ring-ring peer-disabled:pointer-events-none peer-disabled:opacity-50"
+              >
+                <Upload className="size-4" aria-hidden="true" />
+                {hasThumbnail ? "Change image" : "Choose image"}
+              </Label>
+              {thumbnail && (
+                <Button
+                  type="button"
+                  variant="ghost"
+                  size="sm"
+                  onClick={() => {
+                    setThumbnail(null);
+                    setThumbnailError("");
+                  }}
+                >
+                  Undo selection
+                </Button>
+              )}
+            </div>
+            {thumbnail && (
+              <p
+                className="truncate text-sm font-medium"
+                title={thumbnail.file.name}
+                aria-live="polite"
+              >
+                {thumbnail.file.name}
+              </p>
+            )}
+            <p id="thumbnail-help" className="text-xs text-slate-600">
+              JPG, PNG or WebP. Maximum 3 MB.
+            </p>
+            {thumbnailError && (
+              <p
+                id="thumbnail-error"
+                className="text-sm text-red-600"
+                role="alert"
+              >
+                {thumbnailError}
+              </p>
+            )}
+          </div>
         </div>
 
         {/* Title */}
@@ -172,6 +266,7 @@ export default function CourseForm({ course }: { course?: Course }) {
 
           <Input
             id="title"
+            className="h-10"
             value={form.title}
             onChange={(e) => {
               const title = e.target.value;
@@ -199,6 +294,7 @@ export default function CourseForm({ course }: { course?: Course }) {
 
           <Input
             id="slug"
+            className="h-10"
             value={form.slug}
             onChange={(e) => updateField("slug", e.target.value)}
             pattern="[a-z0-9]+(-[a-z0-9]+)*"
@@ -216,7 +312,7 @@ export default function CourseForm({ course }: { course?: Course }) {
             rows={5}
             value={form.description}
             onChange={(e) => updateField("description", e.target.value)}
-            className="w-full rounded-lg border p-3 text-sm"
+            className="w-full rounded-lg border p-3 text-sm outline-none focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/30"
             placeholder="Describe your course"
             required
           />
@@ -283,6 +379,7 @@ export default function CourseForm({ course }: { course?: Course }) {
 
             <Input
               id="price"
+              className="h-10"
               type="number"
               min={0}
               step="0.01"
