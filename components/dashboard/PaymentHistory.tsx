@@ -5,6 +5,8 @@ import { CreditCard, Wallet } from "lucide-react";
 
 import api from "@/lib/axios";
 import { formatCoursePrice } from "@/lib/courses";
+import { downloadPaymentReceipt } from "@/lib/payment-receipt";
+import useAuth from "@/hooks/useAuth";
 import { Badge } from "@/components/ui/badge";
 import { Button, ButtonLink } from "@/components/ui/button";
 import { paymentLabels } from "@/lib/payments";
@@ -22,11 +24,13 @@ const statusColors = {
 };
 
 export default function PaymentHistory({ admin = false }: { admin?: boolean }) {
+  const { user } = useAuth();
   const [payments, setPayments] = useState<Payment[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
   const [refresh, setRefresh] = useState(0);
   const [checking, setChecking] = useState<string | null>(null);
+  const [downloading, setDownloading] = useState<string | null>(null);
   const inFlight = useRef(false);
 
   useEffect(() => {
@@ -76,6 +80,17 @@ export default function PaymentHistory({ admin = false }: { admin?: boolean }) {
     } finally {
       inFlight.current = false;
       setChecking(null);
+    }
+  }
+
+  async function downloadReceipt(payment: Payment) {
+    setDownloading(payment.id);
+    try {
+      await downloadPaymentReceipt(payment, admin ? undefined : user?.name);
+    } catch {
+      toast.error("Could not download the receipt. Try again.");
+    } finally {
+      setDownloading(null);
     }
   }
 
@@ -157,7 +172,7 @@ export default function PaymentHistory({ admin = false }: { admin?: boolean }) {
                     <th className="p-4">Method</th>
                     <th className="p-4">Date</th>
                     <th className="p-4">Status</th>
-                    {!admin && <th className="p-4">Actions</th>}
+                    <th className="p-4">Actions</th>
                   </tr>
                 </thead>
 
@@ -199,21 +214,33 @@ export default function PaymentHistory({ admin = false }: { admin?: boolean }) {
                           {paymentLabels[payment.status]}
                         </Badge>
                       </td>
-                      {!admin && (
-                        <td className="space-y-2 p-4">
-                          {payment.status === "pending" && (
-                            <Button
-                              size="sm"
-                              variant="outline"
-                              disabled={checking !== null}
-                              onClick={() => void checkPayment(payment.id)}
-                            >
-                              {checking === payment.id
-                                ? "Checking…"
-                                : "Check status"}
-                            </Button>
-                          )}
-                          {(payment.can_retry || payment.can_resume) && (
+                      <td className="space-y-2 p-4">
+                        {payment.status === "paid" && (
+                          <Button
+                            size="sm"
+                            variant="outline"
+                            disabled={downloading !== null}
+                            onClick={() => void downloadReceipt(payment)}
+                          >
+                            {downloading === payment.id
+                              ? "Downloading…"
+                              : "Download receipt"}
+                          </Button>
+                        )}
+                        {!admin && payment.status === "pending" && (
+                          <Button
+                            size="sm"
+                            variant="outline"
+                            disabled={checking !== null}
+                            onClick={() => void checkPayment(payment.id)}
+                          >
+                            {checking === payment.id
+                              ? "Checking…"
+                              : "Check status"}
+                          </Button>
+                        )}
+                        {!admin &&
+                          (payment.can_retry || payment.can_resume) && (
                             <ButtonLink
                               size="sm"
                               variant="outline"
@@ -224,8 +251,7 @@ export default function PaymentHistory({ admin = false }: { admin?: boolean }) {
                                 : "Open checkout"}
                             </ButtonLink>
                           )}
-                        </td>
-                      )}
+                      </td>
                     </tr>
                   ))}
                 </tbody>

@@ -2,9 +2,10 @@
 
 import { useEffect, useState } from "react";
 import { Dialog } from "@base-ui/react/dialog";
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { GraduationCap, ArrowUpRight, Menu, X } from "lucide-react";
+import { ArrowUpRight, Menu, X } from "lucide-react";
 
 import useAuth from "@/hooks/useAuth";
 import { Button, ButtonLink } from "@/components/ui/button";
@@ -104,9 +105,12 @@ export default function Navbar() {
             href="/"
             className="inline-flex w-fit items-center gap-2 justify-self-end text-2xl font-bold tracking-tight md:justify-self-start"
           >
-            <GraduationCap
-              aria-hidden="true"
-              className="size-[30px] text-primary"
+            <Image
+              src="/shikhon-icon.png"
+              alt=""
+              width={30}
+              height={30}
+              unoptimized
             />
             shikhon.
           </Link>
