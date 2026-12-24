@@ -14,6 +14,7 @@ import useAuth from "@/hooks/useAuth";
 import api from "@/lib/axios";
 import { formatCoursePrice } from "@/lib/courses";
 import type { CourseDetails } from "@/types/course";
+import type { PaymentResult } from "@/types/payment";
 
 const paymentMethods = [
   { name: "Visa", file: "visa" },
@@ -27,6 +28,7 @@ function Checkout({ id }: { id: string }) {
   const { user } = useAuth();
   const [course, setCourse] = useState<CourseDetails | null>(null);
   const [enrolled, setEnrolled] = useState(false);
+  const [payment, setPayment] = useState<PaymentResult>({ status: null });
   const [error, setError] = useState("");
   const [retry, setRetry] = useState(0);
 
@@ -36,15 +38,17 @@ function Checkout({ id }: { id: string }) {
 
     async function loadCheckout() {
       try {
-        const [details, enrollment] = await Promise.all([
+        const [details, enrollment, paymentStatus] = await Promise.all([
           api.get<CourseDetails>(`/courses/${id}`, { signal }),
           api.get<{ enrolled: boolean }>(`/enrollments/check/${id}`, {
             signal,
           }),
+          api.get<PaymentResult>(`/payments/status/${id}`, { signal }),
         ]);
         if (signal.aborted) return;
         setCourse(details.data);
         setEnrolled(enrollment.data.enrolled);
+        setPayment(paymentStatus.data);
       } catch (error) {
         if (signal.aborted) return;
         const status = isAxiosError(error) ? error.response?.status : undefined;
@@ -95,10 +99,12 @@ function Checkout({ id }: { id: string }) {
                 </ButtonLink>
               </div>
             ) : (
-              <>
-                <h2 className="mb-5 text-xl font-semibold">Billing details</h2>
-                <CheckoutForm courseId={id} name={user?.name ?? ""} />
-              </>
+              <CheckoutForm
+                courseId={id}
+                name={user?.name ?? ""}
+                payment={payment}
+                onPaymentChange={setPayment}
+              />
             )}
           </section>
           <aside className="overflow-hidden rounded-2xl border">
@@ -107,7 +113,13 @@ function Checkout({ id }: { id: string }) {
               <h2 className="text-lg font-semibold">{course.title}</h2>
               <div className="flex justify-between gap-2 border-t pt-4 font-semibold">
                 <span>Total</span>
-                <span>{formatCoursePrice(course.price)}</span>
+                <span>
+                  {formatCoursePrice(
+                    payment.status === "pending" || payment.status === "paid"
+                      ? (payment.amount ?? course.price)
+                      : course.price,
+                  )}
+                </span>
               </div>
               {!enrolled && (
                 <div className="space-y-2 border-t pt-4">
