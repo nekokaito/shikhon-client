@@ -1,35 +1,17 @@
-"use client";
-
-import { useEffect, useState } from "react";
 import CourseCard from "@/components/courses/CourseCard";
 import CourseLoading from "@/components/courses/CourseLoading";
-import api from "@/lib/axios";
-import type { CatalogCourse, CourseCatalog } from "@/types/course";
+
+import type { CatalogCourse } from "@/types/course";
 import { ArrowUpRight } from "lucide-react";
 import { ButtonLink } from "@/components/ui/button";
 
-export default function FeaturedCourses() {
-  const [courses, setCourses] = useState<CatalogCourse[] | null>(null);
-  const [error, setError] = useState(false);
-
-  useEffect(() => {
-    const controller = new AbortController();
-    api
-      .get<CourseCatalog>("/courses", {
-        params: { sort: "latest" },
-        signal: controller.signal,
-      })
-      .then(
-        ({ data }) => {
-          if (!controller.signal.aborted) setCourses(data.courses.slice(0, 6));
-        },
-        () => {
-          if (!controller.signal.aborted) setError(true);
-        },
-      );
-    return () => controller.abort();
-  }, []);
-
+export default function FeaturedCourses({
+  courses,
+  error,
+}: {
+  courses: CatalogCourse[] | null;
+  error: boolean;
+}) {
   return (
     <section id="courses" className="mx-auto max-w-7xl scroll-mt-20 px-6 py-16">
       <div className="flex flex-wrap items-center justify-between gap-5">
@@ -38,10 +20,6 @@ export default function FeaturedCourses() {
             Find your next{" "}
             <span className="font-script font-normal text-primary">skill.</span>
           </h2>
-
-          <p className="mt-3 text-slate-600">
-            Explore courses that match your interests.
-          </p>
         </div>
 
         <ButtonLink href="/courses" variant="outline" className="rounded-full">
@@ -62,7 +40,7 @@ export default function FeaturedCourses() {
         <p className="mt-8 text-muted-foreground">No courses published yet.</p>
       ) : (
         <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {courses.map((course) => (
+          {courses.slice(0, 6).map((course) => (
             <CourseCard key={course.id} course={course} />
           ))}
         </div>

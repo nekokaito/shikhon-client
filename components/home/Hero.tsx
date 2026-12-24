@@ -85,10 +85,10 @@ export default function Hero() {
           #webdev
         </li>
         <li className="bg-violet-100 text-violet-950 group-hover:rotate-3">
-          #buildinpublic
+          #programming
         </li>
         <li className="rounded-r-full bg-accent text-amber-950 group-hover:-rotate-4">
-          #shipit
+          #ai
         </li>
       </ul>
 

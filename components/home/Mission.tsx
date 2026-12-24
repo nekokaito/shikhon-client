@@ -13,7 +13,7 @@ export default function Mission() {
       />
 
       <div className="relative mx-auto max-w-4xl space-y-8">
-        <h2 className="font-heading text-4xl leading-tight md:text-6xl">
+        <h2 className="font-heading text-4xl font-extrabold leading-tight md:text-6xl">
           We believe everyone deserves the joy of{" "}
           <span className="font-script text-accent">creative learning.</span>
         </h2>
