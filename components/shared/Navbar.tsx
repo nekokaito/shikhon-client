@@ -12,7 +12,7 @@ import { Button, ButtonLink } from "@/components/ui/button";
 const links = [
   { name: "Home", href: "/" },
   { name: "Courses", href: "/courses" },
-  { name: "About", href: "/#about" },
+  { name: "About", href: "/about" },
 ];
 
 export default function Navbar() {

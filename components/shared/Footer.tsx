@@ -49,7 +49,7 @@ export default async function Footer() {
                 </li>
                 <li>
                   <Link
-                    href="/#about"
+                    href="/about"
                     className="hover:text-primary hover:underline"
                   >
                     About us

@@ -30,8 +30,8 @@ export default function HomeCourseSections() {
 
   return (
     <>
-      <FeaturedCourses courses={courses} error={error} />
       <FeaturedInstructors courses={courses} error={error} />
+      <FeaturedCourses courses={courses} error={error} />
     </>
   );
 }
