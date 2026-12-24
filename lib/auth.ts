@@ -9,7 +9,15 @@ export function getRedirectPath(role: Role) {
     !next.startsWith("//") &&
     !next.includes("\\")
   ) {
-    return next;
+    const destination = new URL(next, window.location.origin);
+    const pathname = destination.pathname.replace(/\/+$/, "");
+    if (
+      destination.origin === window.location.origin &&
+      pathname !== "/login" &&
+      pathname !== "/register"
+    ) {
+      return next;
+    }
   }
 
   return `/dashboard/${role}`;

@@ -1,8 +1,8 @@
-import { ArrowUpRight, Sparkles } from "lucide-react";
+import { Sparkles } from "lucide-react";
 import { FaPython, FaReact } from "react-icons/fa";
 import { RiOpenaiFill } from "react-icons/ri";
 import { SiTypescript } from "react-icons/si";
-import { ButtonLink } from "@/components/ui/button";
+import HeroGetStarted from "./HeroGetStarted";
 
 export default function Hero() {
   return (
@@ -31,16 +31,7 @@ export default function Hero() {
           Learn React, Next.js, and modern web development by building projects.
         </p>
 
-        <ButtonLink
-          href="/register"
-          size="lg"
-          className="mt-8 h-12 gap-3 rounded-full px-5 font-bold shadow-lg shadow-violet-200"
-        >
-          Get started
-          <span className="grid size-7 place-items-center rounded-full bg-white text-primary">
-            <ArrowUpRight aria-hidden="true" className="size-4" />
-          </span>
-        </ButtonLink>
+        <HeroGetStarted />
       </div>
 
       <ul
