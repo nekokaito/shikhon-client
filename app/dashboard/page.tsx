@@ -3,6 +3,7 @@
 import { useEffect } from "react";
 import { useRouter } from "next/navigation";
 import useAuth from "@/hooks/useAuth";
+import LoadingSpinner from "@/components/dashboard/LoadingSpinner";
 
 export default function DashboardPage() {
   const { user, loading } = useAuth();
@@ -14,5 +15,5 @@ export default function DashboardPage() {
     }
   }, [user, loading, router]);
 
-  return null;
+  return <LoadingSpinner />;
 }

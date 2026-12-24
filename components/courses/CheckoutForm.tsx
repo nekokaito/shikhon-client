@@ -10,6 +10,9 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import type { PaymentResult } from "@/types/payment";
 
+const billingInputClass =
+  "h-12 rounded-xl border-violet-100 bg-slate-50/60 px-4 text-base focus-visible:border-primary focus-visible:ring-primary/15 md:text-base";
+
 export default function CheckoutForm({
   courseId,
   name,
@@ -113,6 +116,7 @@ export default function CheckoutForm({
         <Label htmlFor="billing-name">Full name</Label>
         <Input
           id="billing-name"
+          className={billingInputClass}
           name="name"
           autoComplete="name"
           defaultValue={name}
@@ -124,6 +128,7 @@ export default function CheckoutForm({
         <Label htmlFor="phone">Phone number</Label>
         <Input
           id="phone"
+          className={billingInputClass}
           name="phone"
           type="tel"
           autoComplete="tel"
@@ -136,6 +141,7 @@ export default function CheckoutForm({
         <Label htmlFor="address">Address</Label>
         <Input
           id="address"
+          className={billingInputClass}
           name="address"
           autoComplete="street-address"
           required
@@ -145,13 +151,20 @@ export default function CheckoutForm({
       <div className="grid grid-cols-2 gap-3">
         <div className="space-y-2">
           <Label htmlFor="city">City</Label>
-          <Input id="city" name="city" autoComplete="address-level2" required />
+          <Input
+            id="city"
+            className={billingInputClass}
+            name="city"
+            autoComplete="address-level2"
+            required
+          />
         </div>
 
         <div className="space-y-2">
           <Label htmlFor="postcode">Postcode</Label>
           <Input
             id="postcode"
+            className={billingInputClass}
             name="postcode"
             autoComplete="postal-code"
             required

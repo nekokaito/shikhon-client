@@ -11,6 +11,7 @@ import { ButtonLink } from "@/components/ui/button";
 import LessonContent from "@/components/courses/LessonContent";
 import LessonSidebar from "@/components/courses/LessonSidebar";
 import type { EnrolledLesson } from "@/types/lesson";
+import LoadingSpinner from "@/components/dashboard/LoadingSpinner";
 
 export default function LearningPage() {
   const { id } = useParams<{ id: string }>();
@@ -90,7 +91,7 @@ function CourseLearning({ courseId }: { courseId: string }) {
       </ButtonLink>
 
       {loading ? (
-        <p>Loading lessons...</p>
+        <LoadingSpinner />
       ) : error ? (
         <p role="alert" className="text-destructive">
           {error}

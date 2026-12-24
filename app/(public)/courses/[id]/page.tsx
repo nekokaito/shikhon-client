@@ -138,7 +138,7 @@ function CourseDetailsContent({ id }: { id: string }) {
     );
   }
 
-  if (!course) return <CourseLoading />;
+  if (!course) return <CourseLoading variant="details" />;
   const lessonCount = course.lesson_count ?? lessons.length;
   const duration =
     course.duration_seconds ??
@@ -205,7 +205,7 @@ export default function CourseDetailsPage() {
       <ButtonLink href="/courses" variant="outline">
         <ArrowLeft aria-hidden="true" /> All courses
       </ButtonLink>
-      <Suspense fallback={<CourseLoading />}>
+      <Suspense fallback={<CourseLoading variant="details" />}>
         <CourseFromRoute />
       </Suspense>
     </div>

@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import api from "@/lib/axios";
 import { formatCoursePrice } from "@/lib/courses";
 import type { Role } from "@/types/auth";
+import LoadingSpinner from "./LoadingSpinner";
 
 const metrics = {
   admin: [
@@ -77,9 +78,7 @@ export default function DashboardOverview({ role }: { role: Role }) {
           </Button>
         </div>
       ) : !stats ? (
-        <p role="status" className="text-muted-foreground">
-          Loading dashboard statistics…
-        </p>
+        <LoadingSpinner />
       ) : (
         <>
           {cards.every(([key]) => Number(stats[key]) === 0) && (

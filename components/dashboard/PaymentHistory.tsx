@@ -10,6 +10,7 @@ import { Button, ButtonLink } from "@/components/ui/button";
 import { paymentLabels } from "@/lib/payments";
 import { toast } from "sonner";
 import type { Payment, PaymentResult } from "@/types/payment";
+import LoadingSpinner from "./LoadingSpinner";
 
 const statusColors = {
   paid: "bg-green-100 text-green-700",
@@ -98,7 +99,7 @@ export default function PaymentHistory({ admin = false }: { admin?: boolean }) {
       </div>
 
       {loading ? (
-        <p className="text-muted-foreground">Loading payments...</p>
+        <LoadingSpinner />
       ) : error ? (
         <p role="alert" className="text-destructive">
           Failed to load payments.

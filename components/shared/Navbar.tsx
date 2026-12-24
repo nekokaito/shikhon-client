@@ -63,10 +63,10 @@ export default function Navbar() {
         </div>
 
         <div
-          className={`${open ? "flex" : "hidden"} col-span-2 items-center gap-3 pb-5 md:col-span-1 md:flex md:justify-self-end md:pb-0`}
+          className={`${open ? "flex" : "hidden"} col-span-2 items-center gap-3 pb-5 md:col-span-1 md:flex md:justify-self-end md:pb-0 animate-in`}
         >
           {loading ? (
-            <span className="text-sm text-slate-500">Loading...</span>
+            <span className="text-sm text-slate-500"></span>
           ) : user ? (
             <>
               <ButtonLink

@@ -87,7 +87,7 @@ function Checkout({ id }: { id: string }) {
           </Button>
         </div>
       )}
-      {!error && !course && <CourseLoading />}
+      {!error && !course && <CourseLoading variant="checkout" />}
       {course && (
         <div className="mt-6 grid items-start gap-6 md:grid-cols-[minmax(0,1fr)_20rem]">
           <section className="rounded-2xl border p-5 sm:p-7">
@@ -164,7 +164,7 @@ function CheckoutFromRoute() {
 export default function CheckoutPage() {
   return (
     <ProtectedRoute role="student">
-      <Suspense fallback={<CourseLoading />}>
+      <Suspense fallback={<CourseLoading variant="checkout" />}>
         <CheckoutFromRoute />
       </Suspense>
     </ProtectedRoute>

@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import CourseCard from "@/components/courses/CourseCard";
+import CourseLoading from "@/components/courses/CourseLoading";
 import api from "@/lib/axios";
 import type { CatalogCourse, CourseCatalog } from "@/types/course";
 import { ArrowUpRight } from "lucide-react";
@@ -54,9 +55,9 @@ export default function FeaturedCourses() {
           Could not load featured courses.
         </p>
       ) : !courses ? (
-        <p role="status" className="mt-8 text-muted-foreground">
-          Loading featured courses…
-        </p>
+        <div className="mt-8">
+          <CourseLoading />
+        </div>
       ) : courses.length === 0 ? (
         <p className="mt-8 text-muted-foreground">No courses published yet.</p>
       ) : (

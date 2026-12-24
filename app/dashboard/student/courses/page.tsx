@@ -7,6 +7,7 @@ import api from "@/lib/axios";
 import CourseThumbnail from "@/components/courses/CourseThumbnail";
 import { ButtonLink } from "@/components/ui/button";
 import type { EnrolledCourse } from "@/types/course";
+import LoadingSpinner from "@/components/dashboard/LoadingSpinner";
 
 export default function MyCoursesPage() {
   const [courses, setCourses] = useState<EnrolledCourse[]>([]);
@@ -51,7 +52,7 @@ export default function MyCoursesPage() {
       </div>
 
       {loading ? (
-        <p className="text-muted-foreground">Loading courses...</p>
+        <LoadingSpinner />
       ) : error ? (
         <p role="alert" className="text-destructive">
           Failed to load your courses.
